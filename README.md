@@ -39,6 +39,7 @@ Windows PowerShell:
 $plugins = Join-Path $env:APPDATA "rune-opencode\plugins"
 $target = Join-Path $plugins "taskboard"
 
+# Close Rune before replacing an existing install.
 if (Test-Path $target) {
   Move-Item $target (Join-Path $plugins "taskboard.bak")
 }
@@ -85,16 +86,14 @@ $plugins = Join-Path $env:APPDATA "rune-opencode\plugins"
 $target = Join-Path $plugins "taskboard"
 
 if (Test-Path $target) {
-  Write-Error "Already present at $target. Update with: git -C $target pull --ff-only"
-  exit 1
+  throw "Already present at $target. Update with: git -C $target pull --ff-only"
 }
 
 New-Item -ItemType Directory -Force $plugins | Out-Null
 git clone https://github.com/manojsubramanyam/rune-taskboard.git $target
 
 if (-not (Test-Path (Join-Path $target "plugin.toml"))) {
-  Write-Error "Install failed: plugin.toml is missing"
-  exit 1
+  throw "Install failed: plugin.toml is missing"
 }
 
 Write-Host "Files installed at $target."
