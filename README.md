@@ -8,6 +8,15 @@ This repository is the plugin: `plugin.toml` sits at the root, so you can clone 
 OpenCode Rune's plugin directory. Requires OpenCode Rune with plugin contract **1.19**. No Node.js,
 npm, or build step. It is not a server-side OpenCode plugin.
 
+## Compatibility
+
+This plugin works only in **OpenCode Rune** desktop. It does not work in the OpenCode CLI/TUI or in
+a non-Rune OpenCode desktop build, because the board needs Rune's panel, dialog, command, and
+workspace services. `opencode.json` cannot load it.
+
+The `.rune/tasks.json` file is portable, but the board UI and MCP tools only run inside OpenCode
+Rune.
+
 ## Features
 
 - Board columns: Backlog, In progress, Review, Done, plus custom statuses.
