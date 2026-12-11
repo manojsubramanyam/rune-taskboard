@@ -157,6 +157,81 @@ Rune prompts for trust again, accept it.
 - **Persistence:** pretty-printed JSON written through Rune's `Workspace` service; the `.rune`
   directory is created on first write.
 
+## Planning with an agent
+
+The board is most useful when the human sets the plan and the agent maintains the task state. The
+plugin does not enforce a workflow, but the default statuses support a simple one:
+
+1. **Backlog** — planned and not started.
+2. **In progress** — the task the agent is actively working on.
+3. **Review** — implementation and tests are done; waiting for human testing.
+4. **Done** — accepted.
+
+A useful convention is to let the agent move tasks up to **Review**, and let the human make the
+final move to **Done** after testing. The agent moves tasks with `move_task`; the human can use the
+task dialog.
+
+Checklists live in the task `description` — there is no separate checklist field yet — and
+comments work well for progress notes and review feedback.
+
+### Example prompts
+
+**Plan a feature before coding**
+
+```text
+Before writing code, plan this feature in the task board.
+Create one Backlog task per workstream, with a detailed checklist in each description.
+Add priority and tags, and keep each task small enough to finish in one session.
+Do not start implementing yet. Show me the board and suggest an order.
+```
+
+**Work a task and hand it off for review**
+
+```text
+Implement task 10007.
+Move it to in_progress first and keep its description checklist up to date.
+Add a comment with the files changed, what you verified, and any follow-ups.
+When it is complete, move it to review and stop. Do not mark it done.
+```
+
+**Send a task back after review**
+
+```text
+Task 10007 failed review: <what failed>.
+Move it back to in_progress, fix the issue, add a comment describing the fix and how to verify it,
+then move it to review again.
+```
+
+**Accept a task**
+
+```text
+Task 10007 passed review. Move it to done and add a comment with the final verification steps.
+```
+
+**Triage findings into the backlog**
+
+```text
+Add these review findings to the board as Backlog tasks: <list>.
+Give blockers high priority. Include reproduction steps, expected behavior, and a checklist in each
+description. Do not start work until I approve the list.
+```
+
+### Status names for agent prompts
+
+Humans see **Backlog**, **In progress**, **Review**, and **Done** in the panel. Agents should use
+the tool values below:
+
+| Panel | Tool value |
+|---|---|
+| Backlog | `backlog` |
+| In progress | `in_progress` |
+| Review | `review` |
+| Done | `done` |
+
+Custom statuses are also valid; call `list_tasks` to see the current status IDs. Use `add_task` to
+create tasks, `update_task` to edit details, `move_task` to change status, and `add_comment` to
+record progress or review notes.
+
 ## Source map
 
 | File | Lines | Role |
