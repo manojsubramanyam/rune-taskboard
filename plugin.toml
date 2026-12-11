@@ -1,0 +1,7 @@
+#:schema ../plugin.schema.json
+id = "taskboard"
+name = "Task board"
+version = "1.0.0"
+contract = "1.19"
+entry = "init.js"
+description = "A project-level task board saved to .rune/tasks.json, with cards, descriptions, status columns, and agent tools"
