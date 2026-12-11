@@ -1,12 +1,12 @@
-# Task board for Rune
+# Task board for OpenCode Rune
 
-A project-level task board for [Rune](https://github.com/anomalyco/opencode-rune). It stores tasks
-in `.rune/tasks.json` at the git project root, so every worktree shares one board. The plugin adds
-a panel, task dialogs, and seven MCP tools for agents.
+A project-level task board for [OpenCode Rune](https://github.com/anomalyco/opencode-rune). It
+stores tasks in `.rune/tasks.json` at the git project root, so every worktree shares one board. The
+plugin adds a panel, task dialogs, and seven MCP tools for agents.
 
 This repository is the plugin: `plugin.toml` sits at the root, so you can clone it straight into
-Rune's plugin directory. Requires Rune desktop with plugin contract **1.19**. No Node.js, npm, or
-build step.
+OpenCode Rune's plugin directory. Requires OpenCode Rune with plugin contract **1.19**. No Node.js,
+npm, or build step. It is not a server-side OpenCode plugin.
 
 ## Features
 
@@ -26,7 +26,7 @@ Windows PowerShell:
 $plugins = Join-Path $env:APPDATA "rune-opencode\plugins"
 $target = Join-Path $plugins "taskboard"
 
-# Close Rune before replacing an existing install.
+# Close OpenCode Rune before replacing an existing install.
 if (Test-Path $target) {
   Move-Item $target (Join-Path $plugins "taskboard.bak")
 }
@@ -37,7 +37,7 @@ git clone https://github.com/manojsubramanyam/rune-taskboard.git $target
 
 Then:
 
-1. Start Rune and open **Settings → Extensions → Plugins**.
+1. Start OpenCode Rune and open **Settings → Extensions → Plugins**.
 2. Enable **Task board** and accept the trust prompt.
 3. Open a project and press `Ctrl+Alt+T` (`Mod+Alt+T`), or run **Open task board** from the
    command palette.
@@ -51,8 +51,8 @@ folder containing `opencode.sqlite`.
 
 ### For agents
 
-An agent can install the files, but cannot accept Rune's trust prompt. Run this, then ask the human
-to enable and trust **Task board** in Rune:
+An agent can install the files, but cannot accept OpenCode Rune's trust prompt. Run this, then ask
+the human to enable and trust **Task board** in OpenCode Rune:
 
 ```powershell
 $plugins = Join-Path $env:APPDATA "rune-opencode\plugins"
@@ -70,9 +70,10 @@ if (-not (Test-Path (Join-Path $target "plugin.toml"))) {
 
 ### Why not `opencode.json`?
 
-OpenCode's `plugins` array and `opencode plugin add` install server-side JS/TS plugins. This is a
-Rune window plugin: it uses `plugin.toml` and Rune's UI services, so it must live in Rune's plugin
-directory and be trusted in **Settings**. Adding it to `opencode.json` will not load the board.
+OpenCode's `plugins` array and `opencode plugin add` install server-side JS/TS plugins. This is an
+OpenCode Rune window plugin: it uses `plugin.toml` and OpenCode Rune's UI services, so it must live
+in OpenCode Rune's plugin directory and be trusted in **Settings**. Adding it to `opencode.json`
+will not load the board.
 
 ## Update and uninstall
 
@@ -82,8 +83,8 @@ Update with:
 git -C (Join-Path $env:APPDATA "rune-opencode\plugins\taskboard") pull --ff-only
 ```
 
-Rune reloads the plugin when files change. Restart Rune if needed, and accept trust again if
-prompted.
+OpenCode Rune reloads the plugin when files change. Restart OpenCode Rune if needed, and accept
+trust again if prompted.
 
 To uninstall, disable or remove **Task board** in **Settings → Extensions → Plugins**, delete the
 plugin folder, and optionally delete `.rune/tasks.json` in projects where you used the board.
@@ -141,17 +142,17 @@ All tools operate on the current project's board.
 
 ## Development
 
-Clone the repository wherever you keep code, then clone or junction it into Rune's plugin directory
-as `taskboard`. Saving a file reloads the plugin; accept trust if Rune prompts.
+Clone the repository wherever you keep code, then clone or junction it into OpenCode Rune's plugin
+directory as `taskboard`. Saving a file reloads the plugin; accept trust if OpenCode Rune prompts.
 
 - Contract docs:
   [writing-a-plugin.md](https://raw.githubusercontent.com/anomalyco/opencode-rune/dev/crates/opencode-plugin-spec/docs/writing-a-plugin.md)
   and [api.md](https://raw.githubusercontent.com/anomalyco/opencode-rune/dev/crates/opencode-plugin-spec/docs/api.md).
-- Built-in JS plugins in the Rune repository (`plugins/file`, `plugins/review`, `plugins/terminal`)
-  are the best examples.
+- Built-in JS plugins in the OpenCode Rune repository (`plugins/file`, `plugins/review`,
+  `plugins/terminal`) are the best examples.
 - `docs/design-sketch.md` has the original design; `docs/legacy-luau/` is reference only.
 
 ## Security
 
-Rune plugins run with Rune's privileges and can read and write workspace files. Review the source
-and only install or trust plugins from a source you trust.
+OpenCode Rune plugins run with OpenCode Rune's privileges and can read and write workspace files.
+Review the source and only install or trust plugins from a source you trust.
